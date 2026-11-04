@@ -12,6 +12,7 @@ Remove-Item $release_directory/*.exp
 Remove-Item $release_directory/*.lib
 Remove-Item $release_directory/*.idb
 Remove-Item $release_directory/*.ilk -ErrorAction SilentlyContinue
+Remove-Item $release_directory/*.SBOM.xml -ErrorAction SilentlyContinue
 Remove-Item $release_directory/PsfMonitor.exe.config
 Remove-Item -Recurse $release_directory/x86
 Remove-Item -Recurse $release_directory/amd64
@@ -29,6 +30,7 @@ Remove-Item $debug_directory/*.exp
 Remove-Item $debug_directory/*.lib
 Remove-Item $debug_directory/*.idb
 Remove-Item $debug_directory/*.ilk -ErrorAction SilentlyContinue
+Remove-Item $debug_directory/*.SBOM.xml -ErrorAction SilentlyContinue
 Remove-Item $debug_directory/PsfMonitor.exe.config
 Remove-Item -Recurse $debug_directory/x86
 Remove-Item -Recurse $debug_directory/amd64
