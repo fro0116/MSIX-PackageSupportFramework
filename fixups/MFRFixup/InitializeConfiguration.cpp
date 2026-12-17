@@ -17,6 +17,7 @@
 #include "ManagedFileMappings.h"
 #include "MFRConfiguration.h"
 #include "FunctionImplementations.h"
+#include "PathUtilities.h"
 
 using namespace std::literals;
 
@@ -166,6 +167,13 @@ void InitializeConfiguration()
                                mfr::mfr_folder_mapping newMap = mfr::CloneFolderMapping(map);
                                //map.Valid_mapping = false;
                                newMap.RedirectionFlags = mfr::mfr_redirect_flags::prefer_redirection_if_package_vfs;
+                               // Local redirection mappings target the native folder. Retarget the
+                               // traditional redirection area to the package VFS so writes actually land
+                               // under WritablePackageRoot\VFS instead of the native folder.
+                               if (map.RedirectionFlags == mfr::mfr_redirect_flags::prefer_redirection_local)
+                               {
+                                   newMap.RedirectedPathBase = g_writablePackageRootPath / L"VFS" / map.VFSFolderName;
+                               }
                                mfr::g_MfrFolderMappings[MapIndex] = newMap;
                            }
                            else if (std::equal(mode.begin(), mode.end(), L"default", psf::path_compare{}))
