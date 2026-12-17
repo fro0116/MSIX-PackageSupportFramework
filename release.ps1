@@ -1,4 +1,4 @@
-$version = "v2026.12.16-1"
+$version = "v2026.12.16-2"
 $release_directory = "template-release-$version"
 $debug_directory = "template-debug-$version"
 New-Item -ItemType Directory -Force -Path $release_directory
